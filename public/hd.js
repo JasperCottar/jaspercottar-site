@@ -94,7 +94,7 @@
         document.documentElement.classList.add('hd-on');
         links.forEach(function (a) {
           var s = a.querySelector('small');
-          if (s) s.textContent = 'Now showing in HD · ' + pre.naturalWidth + '×' + pre.naturalHeight;
+          if (s) s.textContent = 'showing · ' + pre.naturalWidth + '×' + pre.naturalHeight;
         });
       })
       .catch(function () {});

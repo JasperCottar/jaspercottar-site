@@ -108,7 +108,7 @@ footer{padding-bottom:28px}
 .art a[data-hd]{display:block;cursor:zoom-in}
 .hdbtn{display:inline-flex;align-items:center;gap:10px;margin:6px 0 0;color:var(--ink);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;padding:11px 20px;min-height:46px;border-radius:999px;transition:border-color .2s,color .2s}
 .hdbtn:hover,.hdbtn:focus-visible{border-color:var(--gold);color:var(--gold)}
-.hdbtn small{font-weight:400;color:var(--mute);font-size:13px}
+.hdbtn small{font-weight:400;color:var(--mute);font-size:13px;white-space:nowrap}
 .hdv{position:fixed;inset:0;z-index:1000;background:#0b0b0a;display:none;flex-direction:column}
 .hdv.open{display:flex}
 .hdv-bar{display:flex;align-items:center;gap:16px;padding:8px 10px 8px 18px;color:#cfccc4;font-size:14px}
