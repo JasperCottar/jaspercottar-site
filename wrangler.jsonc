@@ -2,6 +2,8 @@
   // Cloudflare Workers static site for jaspercottar.com
   "name": "jaspercottar-site",
   "compatibility_date": "2026-12-01",
+  // lets Cloudflare build preview links for branches other than main
+  "previews": {},
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
