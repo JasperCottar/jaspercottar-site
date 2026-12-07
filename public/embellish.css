@@ -1,0 +1,60 @@
+/* Embellished art pages: each page borrows elements cut from its own artwork.
+   A page opts in with <body class="emb" style="--emb:url(...)">.
+   Everything moves slowly; prefers-reduced-motion turns the movement off (see style.css). */
+
+body.emb{
+  color-scheme:dark;
+  --bg:#0b0907;--ink:#efe7d8;--mute:#a99f8e;--line:#2c2620;--gold:#d9b46a;--pat:invert(1) sepia(.7) brightness(.75);
+  background:
+    radial-gradient(1200px 700px at 30% 12%,rgba(217,180,106,.10),transparent 60%),
+    radial-gradient(900px 600px at 85% 60%,rgba(210,72,20,.07),transparent 60%),
+    var(--bg);
+}
+body.emb .wa{background:var(--gold);color:#140f08}
+body.emb .wa:hover,body.emb .wa:focus-visible{background:#f0d08a;color:#140f08}
+
+/* giant faint line work drifting at the page edges */
+.emb-edge{position:fixed;top:-6vh;height:118vh;width:auto;opacity:.075;pointer-events:none;z-index:0;will-change:transform}
+.emb-edge.l{left:-22vh}
+.emb-edge.r{right:-22vh;transform:scaleX(-1)}
+body.emb header,body.emb main,body.emb footer{position:relative;z-index:1}
+
+/* beaded headband under the navigation, with coins hanging off it */
+.emb-crown{position:relative;height:49px;margin-bottom:104px;background:var(--beads) 0 0/14px 49px repeat-x;
+  box-shadow:0 6px 18px -8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);animation:beadslide 90s linear infinite}
+@keyframes beadslide{to{background-position:-1200px 0}}
+.emb-coins{position:absolute;left:0;right:0;top:43px;height:0;display:flex;align-items:flex-start;justify-content:space-around;pointer-events:none}
+.emb-coins img{width:var(--w,34px);height:auto;transform-origin:50% 0;animation:sway var(--d,6s) ease-in-out var(--delay,0s) infinite alternate;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media (max-width:700px){.emb-coins img:nth-child(n+6){display:none}.emb-crown{height:35px;background-size:10px 35px;margin-bottom:80px}.emb-coins{top:30px}}
+
+/* the artwork: gold line work radiating out behind it like sound */
+body.emb .piece .art{position:relative;isolation:isolate;background:radial-gradient(closest-side,rgba(217,180,106,.16),rgba(217,180,106,0) 80%);overflow:visible}
+.emb-aura{position:absolute;inset:0;z-index:-1;pointer-events:none;display:grid;place-items:center}
+.emb-aura img{grid-area:1/1;width:118%;max-width:none;height:auto;opacity:0;animation:ripple 13.5s cubic-bezier(.3,.1,.3,1) infinite}
+.emb-aura img:nth-child(2){animation-delay:-4.5s}
+.emb-aura img:nth-child(3){animation-delay:-9s}
+.emb-aura img.still{opacity:.28;animation:breathe 9s ease-in-out infinite alternate}
+@keyframes ripple{0%{transform:scale(.86);opacity:0}25%{opacity:.34}100%{transform:scale(1.32);opacity:0}}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.035)}}
+body.emb .piece .art > a img{box-shadow:0 30px 80px -30px #000,0 0 0 1px rgba(217,180,106,.25)}
+
+/* title with the crown flower floating beside it */
+body.emb .info h1{position:relative;font-family:"Tenor Sans",Optima,sans-serif;font-weight:400;letter-spacing:.08em;color:#f3e6c8}
+.emb-flower{position:absolute;width:64px;height:auto;right:0;top:-18px;animation:float 8s ease-in-out infinite alternate;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+@keyframes float{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-10px) rotate(5deg)}}
+
+/* beadwork dividers instead of plain lines */
+body.emb .facts{border:0;position:relative;padding-block:18px}
+body.emb .facts::before,body.emb .facts::after{content:"";position:absolute;left:0;right:0;height:14px;background:var(--beads-thin) 0 0/14px 21px repeat-x;opacity:.9}
+body.emb .facts::before{top:0}
+body.emb .facts::after{bottom:0;animation:beadslide 120s linear infinite reverse}
+
+/* the story opens with a gold initial */
+body.emb .story p:first-child::first-letter{float:left;font-family:"Tenor Sans",Optima,sans-serif;font-size:3.4em;line-height:.9;padding:.06em .12em 0 0;color:var(--gold)}
+body.emb .hdbtn{border-color:rgba(217,180,106,.4)}
+
+/* sections appear as they scroll in */
+.emb-rise{opacity:0;transform:translateY(18px);transition:opacity 1.1s ease,transform 1.1s ease}
+.emb-rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.emb-rise{opacity:1;transform:none}}
