@@ -123,3 +123,32 @@ footer{padding-bottom:28px}
 @media (max-width:600px){.hdv-hint{display:none}}
 .art img.hd-swap{animation:hdfade .6s ease}
 @keyframes hdfade{from{opacity:.55}to{opacity:1}}
+/* Sold works: gallery red dot, filter, sold note */
+.dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:light-dark(#b3261e,#e5594d);margin-right:.45em;vertical-align:.04em;flex:none}
+.work .m.sold{color:var(--ink)}
+.work[hidden],.filters[hidden]{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(22px,3vw,34px)}
+.filters button{font:inherit;font-size:15px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.filters button:hover{border-color:var(--gold)}
+.filters button span{font-size:13px;color:var(--mute)}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.filters button[aria-pressed=true] span{color:inherit;opacity:.65}
+.price.sold{display:inline-flex;align-items:center}
+.sold-note{margin:-8px 0 22px;color:var(--mute);font-size:15px}
+.note a{color:var(--ink);white-space:nowrap}
+
+/* Phones: two-column collection, bigger tap targets */
+.nav .mark{padding-block:7px}
+@media (max-width:600px){
+  .works{columns:2;column-gap:12px}
+  .work{margin-bottom:20px}
+  .work .cap{padding-block:7px;gap:2px 8px}
+  .work .t,.wip .work .t{font-size:15px;line-height:1.25}
+  .work .m{font-size:12.5px}
+  .work:hover img{transform:none}
+  .roles a{padding-block:10px}
+  .cta a:not(.wa){display:inline-block;padding-block:12px}
+  .filters{gap:6px}
+  .filters button{padding:8px 14px;font-size:14px}
+  .pager{font-size:15px}
+}
