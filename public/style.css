@@ -1,0 +1,106 @@
+/* VOICE   hushed gallery, the artist's own title page come to life
+   IDEA    an exhibition catalogue printed on white paper, edged with his reaction-diffusion pattern
+   PICTURE the title-page pattern band across the top, then the paintings themselves, large
+   COLOUR  pure white paper, near-black ink, gold from the line work as the single accent
+   TYPE    Tenor Sans (the spaced name, Optima-like as on the title page) + Hanken Grotesk
+   LAYOUT  name and roles over the pattern band; masonry of works; phone stacks to one column */
+@import url("https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Hanken+Grotesk:wght@400;500;600&display=swap");
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0b);--ink:light-dark(#141414,#efece6);--mute:light-dark(#5c5c58,#a8a49c);--line:light-dark(#e4e2dc,#2a2926);--gold:light-dark(#8a6a1f,#d4b062)}
+:root{--pat:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pat:invert(1)}}
+:root[data-theme=dark]{--pat:invert(1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.disp{font-family:"Tenor Sans",Optima,Candara,"Segoe UI",sans-serif;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top navigation */
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:18px}
+.nav .mark{font-family:"Tenor Sans",Optima,sans-serif;font-size:19px;letter-spacing:.32em;text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--mute);padding-block:10px;display:inline-block}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--ink)}
+
+/* pattern bands from the title page */
+.pat{filter:var(--pat);width:100%;height:auto;pointer-events:none;user-select:none}
+.band-top{margin-top:-8px}
+.band-bottom{margin-top:clamp(32px,6vw,80px)}
+
+/* hero */
+.hero{position:relative}
+.hero .pat{aspect-ratio:1600/710;object-fit:cover;object-position:top}
+.hero-text{text-align:center;padding-top:clamp(8px,2vw,24px);padding-bottom:clamp(28px,5vw,56px)}
+.hero h1{font-family:"Tenor Sans",Optima,sans-serif;font-weight:400;font-size:clamp(38px,7.4vw,92px);letter-spacing:.22em;line-height:1.05;margin:0 0 .35em;padding-left:.22em}
+.roles{display:flex;justify-content:space-between;max-width:820px;margin:0 auto;font-size:clamp(15px,1.6vw,19px);gap:12px;flex-wrap:wrap}
+.roles a{text-decoration:none}
+.roles a:hover{color:var(--gold)}
+.place{margin:.9em 0 0;color:var(--mute);font-size:16px}
+.lede{max-width:640px;margin:clamp(24px,4vw,40px) auto 0;font-size:18px;text-align:center;text-wrap:balance}
+
+/* section headings */
+.sec{padding-block:clamp(28px,5vw,64px)}
+.sec h2{font-family:"Tenor Sans",Optima,sans-serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:0 0 6px;letter-spacing:.02em}
+.sec .sub{color:var(--mute);margin:0 0 clamp(20px,3vw,36px);max-width:62ch}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+
+/* masonry of works */
+.works{columns:3 300px;column-gap:clamp(18px,2.4vw,34px)}
+.work{break-inside:avoid;margin:0 0 clamp(26px,3vw,40px);display:block;text-decoration:none}
+.work img{width:100%;height:auto;background:var(--line);transition:transform .5s ease}
+.work .frame{overflow:hidden}
+.work:hover img{transform:scale(1.025)}
+.work .cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-top:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.work .t{font-family:"Tenor Sans",Optima,sans-serif;font-size:19px;line-height:1.25}
+.work .m{color:var(--mute);font-size:14px;white-space:nowrap;text-align:right}
+.work:hover .t{color:var(--gold)}
+.wip .work .t{font-size:17px}
+
+/* call to action */
+.wa{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:16px;padding:13px 22px;min-height:48px;border-radius:999px;transition:background .2s}
+.wa:hover,.wa:focus-visible{background:var(--gold);color:#fff}
+.wa svg{width:22px;height:22px;flex:none}
+.cta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cta p{margin:0 0 1em;max-width:58ch}
+.num{color:var(--mute);font-size:15px;margin-top:10px}
+
+/* artwork page */
+.piece{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;padding-block:clamp(12px,3vw,32px) clamp(28px,4vw,48px)}
+.piece .art{background:light-dark(#f4f3ef,#151513);display:flex;justify-content:center;align-items:center;padding:clamp(10px,2vw,28px)}
+.piece .art img{max-height:min(82vh,1000px);width:auto;height:auto;box-shadow:0 10px 30px -16px rgba(0,0,0,.45)}
+.info{position:sticky;top:24px}
+.info h1{font-family:"Tenor Sans",Optima,sans-serif;font-weight:400;font-size:clamp(32px,4vw,48px);line-height:1.06;letter-spacing:-.005em;margin:0 0 18px;text-wrap:balance}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0 0 22px;padding:14px 0;border-block:1px solid var(--line)}
+.facts dt{color:var(--mute);font-size:15px}
+.facts dd{margin:0;font-weight:500}
+.price{font-size:22px;white-space:nowrap}
+.story p{margin:0 0 1em}
+.story{margin-top:26px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px;border-top:1px solid var(--line)}
+.pager a{text-decoration:none;color:var(--mute);padding-block:10px}
+.pager a:hover{color:var(--ink)}
+.pager b{font-weight:500;color:var(--ink)}
+
+/* text pages */
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start;padding-block:clamp(16px,3vw,40px)}
+.page h1{font-family:"Tenor Sans",Optima,sans-serif;font-weight:400;font-size:clamp(34px,4.4vw,52px);line-height:1.05;margin:0 0 20px}
+.page .body p{margin:0 0 1.1em;max-width:62ch}
+.page .body p:first-child{font-size:19px}
+.page figure{margin:0}
+.page figure img{width:100%}
+.page figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.draft{font-size:13px;color:var(--mute);margin-top:18px}
+
+/* footer */
+footer{padding-bottom:28px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center;font-size:15px;color:var(--mute);padding-top:12px}
+.foot a{color:var(--mute)}
+
+@media (max-width:860px){.piece,.cta,.page{grid-template-columns:minmax(0,1fr)}.info{position:static}.piece .art img{max-height:70vh}}
+@media (max-width:600px){.hero h1{font-size:clamp(26px,8.6vw,40px);letter-spacing:.14em;padding-left:.14em}.nav ul{gap:2px 16px;font-size:14px}.roles{justify-content:center;gap:4px 18px}.nav{justify-content:center}.nav ul{justify-content:center}.work .t{font-size:18px}.work .cap{flex-wrap:wrap;gap:2px 12px}.work .m{white-space:normal;text-align:left}}

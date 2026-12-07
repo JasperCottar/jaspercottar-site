@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jaspercottar.com/sitemap.xml
