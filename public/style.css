@@ -121,3 +121,5 @@ footer{padding-bottom:28px}
 .hdv.zoomed .hdv-stage{display:block}
 .hdv.zoomed .hdv-stage img{max-width:none;max-height:none;cursor:zoom-out}
 @media (max-width:600px){.hdv-hint{display:none}}
+.art img.hd-swap{animation:hdfade .6s ease}
+@keyframes hdfade{from{opacity:.55}to{opacity:1}}
