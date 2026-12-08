@@ -334,3 +334,19 @@ footer{padding-bottom:28px}
 @keyframes par-rise{from{opacity:0;transform:translateY(46px)}}
 .home>header{position:relative;z-index:1}
 @media (max-width:860px){.hero-bg{top:-6px}}
+
+/* A gold sun behind the gallery: rays from Elephant Corridor, rings from Sunset Warriors */
+.home #collection{position:relative;isolation:isolate}
+.home #collection::before{content:"";position:absolute;z-index:-1;left:50%;top:55%;width:min(1500px,170vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
+  background:
+    radial-gradient(circle,color-mix(in srgb,var(--gold) 22%,transparent) 0 6%,transparent 36%),
+    repeating-radial-gradient(circle,transparent 0 58px,color-mix(in srgb,var(--gold) 46%,transparent) 58px 59.5px),
+    repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--gold) 36%,transparent) 0 .5deg,transparent .5deg 6deg);
+  -webkit-mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.55) 30%,transparent 62%);mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.55) 30%,transparent 62%)}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home #collection::before{animation:sun-turn linear both;animation-timeline:view();animation-range:cover}
+  }
+}
+@keyframes sun-turn{from{rotate:-14deg;scale:.92}to{rotate:14deg;scale:1.06}}
+.home #collection{overflow-x:clip}
