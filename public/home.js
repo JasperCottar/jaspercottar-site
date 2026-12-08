@@ -13,7 +13,7 @@
 
   /* ---------- Featured piece: every available piece gets a turn each week ---------- */
   var FEATURE_START = Date.UTC(2026, 11, 7, 19);   // Mon 7 Dec 2026, 22:00 Nairobi
-  var FEATURE_FIRST = 'elephant-corridor';
+  var FEATURE_FIRST = 'young-lion';
   (function feature() {
     var fig = $('feat'); if (!fig) return;
     var img = fig.querySelector('img');
