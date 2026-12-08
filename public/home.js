@@ -44,7 +44,7 @@
   var read = function (sel, kind) {
     return [].slice.call(document.querySelectorAll(sel + ' li')).map(function (li) {
       var a = li.querySelector('a');
-      return { kind: kind, slug: li.dataset.slug, w: +li.dataset.w, h: +li.dataset.h, next: !!li.dataset.next,
+      return { kind: kind, slug: li.dataset.slug, w: +li.dataset.w, h: +li.dataset.h, next: !!li.dataset.next, wip: !!li.dataset.wip, commission: !!li.dataset.commission,
         img: li.dataset.img || ('img/' + li.dataset.slug),            // page image path without "-sm.jpg"
         href: a ? a.getAttribute('href') : '',                       // its own page, if it has one
         t: li.querySelector('b').textContent, d: li.querySelector('p').textContent };
@@ -63,8 +63,8 @@
   var backCover = '<div class="face back cloth"><span class="stitch"></span><p class="k">NAIROBI, KENYA</p></div>';
   var art = function (p) { return '<div class="plate"><button type="button" data-slug="' + esc(p.slug) + '" aria-label="Lift ' + esc(p.t) + ' off the page"><img src="' + esc(p.img) + '-sm.jpg" alt="' + esc(p.t) + ' by Jasper Cottar" width="' + p.w + '" height="' + p.h + '" loading="lazy"></button></div>'; };
   var status = function (p) {
-    return p.kind === 'sold' ? '<p class="st"><i class="dot"></i>Sold · in a private collection</p>'
-      : '<p class="st dig">Digital · not yet printed' + (p.next ? ' <span class="tag">Next to print</span>' : '') + '</p>';
+    return p.kind === 'sold' ? '<p class="st"><i class="dot"></i>' + (p.commission ? 'Commission' : 'Sold') + ' · in a private collection</p>'
+      : '<p class="st dig">Digital · not yet printed' + (p.next ? ' <span class="tag">Next to print</span>' : '') + (p.wip ? ' <span class="tag">Work in progress</span>' : '') + '</p>';
   };
   var link = function (p) {
     if (p.href) return '<a href="' + esc(p.href) + '">Read its story →</a>';
@@ -191,7 +191,7 @@
     fromBtn = btn;
     picImg.src = p.img + '.jpg'; picImg.alt = p.t + ' by Jasper Cottar';
     alive.querySelector('.alive-info b').textContent = p.t;
-    alive.querySelector('.alive-info span').innerHTML = p.kind === 'sold' ? '<i class="dot"></i>Sold · in a private collection' : 'Digital · not yet printed';
+    alive.querySelector('.alive-info span').innerHTML = p.kind === 'sold' ? '<i class="dot"></i>' + (p.commission ? 'Commission' : 'Sold') + ' · in a private collection' : 'Digital · not yet printed' + (p.wip ? ' · work in progress' : '');
     var al = alive.querySelector('.alive-info a');
     al.hidden = !p.href && p.kind !== 'digital';
     if (p.href) { al.href = p.href; al.textContent = 'Read its story →'; al.removeAttribute('target'); }
