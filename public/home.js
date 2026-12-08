@@ -41,36 +41,66 @@
   /* ---------- Collection of Works ---------- */
   var book = $('book'), stage = $('stage');
   if (!book) return calcSetup();
-  var sold = [].slice.call(document.querySelectorAll('#sold-list li')).map(function (li) {
-    return { slug: li.dataset.slug, w: +li.dataset.w, h: +li.dataset.h, t: li.querySelector('b').textContent, d: li.querySelector('p').textContent };
-  });
+  var read = function (sel, kind) {
+    return [].slice.call(document.querySelectorAll(sel + ' li')).map(function (li) {
+      var a = li.querySelector('a');
+      return { kind: kind, slug: li.dataset.slug, w: +li.dataset.w, h: +li.dataset.h, next: !!li.dataset.next,
+        img: li.dataset.img || ('img/' + li.dataset.slug),            // page image path without "-sm.jpg"
+        href: a ? a.getAttribute('href') : '',                       // its own page, if it has one
+        t: li.querySelector('b').textContent, d: li.querySelector('p').textContent };
+    });
+  };
+  var sold = read('#sold-list', 'sold'), digital = read('#digital-list', 'digital');
   var latest = sold.length ? sold[sold.length - 1].slug : null;
+  // the book reads: the sold originals, a chapter page, then the digital works
+  var entries = sold.concat(digital.length ? [{ kind: 'part', t: 'Digital works' }] : [], digital);
+  var all = sold.concat(digital);
   var prevB = $('prev'), nextB = $('next'), pos = $('pos');
   var cur = 0, single = false, busy = false;
   stage.hidden = false; prevB.parentNode.hidden = false; document.querySelector('.booksec .hint').hidden = false;
 
-  var cover = function () { return '<div class="face front cloth"><span class="stitch"></span><p class="k">JASPER COTTAR</p><h3>Collection of Works</h3><p class="n">' + sold.length + (sold.length === 1 ? ' original' : ' originals') + ' in private collections</p></div>'; };
+  var cover = function () { return '<div class="face front cloth"><span class="stitch"></span><p class="k">JASPER COTTAR</p><h3>Collection of Works</h3><p class="n">' + sold.length + (sold.length === 1 ? ' original' : ' originals') + ' in private collections' + (digital.length ? '<br>' + digital.length + ' digital works' : '') + '</p></div>'; };
   var backCover = '<div class="face back cloth"><span class="stitch"></span><p class="k">NAIROBI, KENYA</p></div>';
-  var art = function (p) { return '<div class="plate"><button type="button" data-slug="' + esc(p.slug) + '" aria-label="Lift ' + esc(p.t) + ' off the page"><img src="img/' + esc(p.slug) + '-sm.jpg" alt="' + esc(p.t) + ' by Jasper Cottar" width="' + p.w + '" height="' + p.h + '" loading="lazy"></button></div>'; };
-  var words = function (p, i) { return '<div class="words"><p class="no">No. ' + (i + 1) + ' of ' + sold.length + '</p><h4>' + esc(p.t) + '</h4><p class="st"><i class="dot"></i>Sold · in a private collection</p><p>' + esc(p.d) + '</p><a href="art/' + esc(p.slug) + '/index.html">Read its story →</a></div>'; };
+  var art = function (p) { return '<div class="plate"><button type="button" data-slug="' + esc(p.slug) + '" aria-label="Lift ' + esc(p.t) + ' off the page"><img src="' + esc(p.img) + '-sm.jpg" alt="' + esc(p.t) + ' by Jasper Cottar" width="' + p.w + '" height="' + p.h + '" loading="lazy"></button></div>'; };
+  var status = function (p) {
+    return p.kind === 'sold' ? '<p class="st"><i class="dot"></i>Sold · in a private collection</p>'
+      : '<p class="st dig">Digital · not yet printed' + (p.next ? ' <span class="tag">Next to print</span>' : '') + '</p>';
+  };
+  var link = function (p) {
+    if (p.href) return '<a href="' + esc(p.href) + '">Read its story →</a>';
+    if (p.kind === 'digital') return '<a href="' + WA('Hello Jasper, I saw "' + p.t + '" in your Collection of Works. Could I order a print of it?') + '" target="_blank" rel="noopener">Ask about a print →</a>';
+    return '';
+  };
+  var words = function (p) {
+    var list = p.kind === 'sold' ? sold : digital, i = list.indexOf(p);
+    return '<div class="words"><p class="no">' + (p.kind === 'sold' ? 'No. ' : 'Digital ') + (i + 1) + ' of ' + list.length + '</p><h4>' + esc(p.t) + '</h4>' + status(p) + '<p>' + esc(p.d) + '</p>' + link(p) + '</div>';
+  };
+  // chapter page between the sold originals and the digital works
+  var partLeft = function () { return '<div class="part"><p class="k">PART TWO</p><h4>Digital works</h4><span class="rule"></span><p>' + digital.length + ' pieces finished on screen and not yet printed.</p></div>'; };
+  var partRight = function () { return '<div class="part"><p>Every one of these can become a print, and the ones marked <span class="tag">Next to print</span> are already queued. Ask Jasper about sizes.</p><a class="gold-pill" href="' + WA('Hello Jasper, I would like to ask about prints of your digital works.') + '" target="_blank" rel="noopener">' + WAICON + 'Ask about prints</a></div>'; };
+  var leftOf = function (e) { return e.kind === 'part' ? partLeft() : art(e); };
+  var rightOf = function (e) { return e.kind === 'part' ? partRight() : words(e); };
   var ribbon = function (p) { return p.slug === latest ? '<span class="new">Latest</span>' : ''; };
   var pg = function (side, inner) { return '<div class="face ' + side + ' pg"><span class="grain"></span>' + inner + '</div>'; };
-  var endLeft = function () { return '<div class="endp"><h4>The next page</h4><p>Each original is one of one. When a piece sells, it is bound in here.</p></div><div class="folio">' + (sold.length * 2 + 1) + '</div>'; };
+  var endLeft = function () { return '<div class="endp"><h4>The next page</h4><p>Each original is one of one. When a piece sells, it is bound in here.</p></div><div class="folio">' + (entries.length * 2 + 1) + '</div>'; };
   var endRight = function () { return '<div class="endp"><div class="slot">Next page</div><h4>Commission yours</h4><p>A new work, made in the same spirit.</p><a class="gold-pill" href="' + WA('Hello Jasper, I saw your Collection of Works and would like to talk about a commission.') + '" target="_blank" rel="noopener">' + WAICON + 'Message Jasper</a></div>'; };
 
   function leaves() {
     var L = [];
     if (single) {
       L.push({ f: cover(), b: pg('back', '') });
-      sold.forEach(function (p, i) { L.push({ f: pg('front', '<div class="combo">' + art(p) + words(p, i) + '</div>' + ribbon(p) + '<div class="folio">' + (i + 1) + '</div>'), b: pg('back', '') }); });
+      entries.forEach(function (p, i) {
+        var inner = p.kind === 'part' ? partLeft() + partRight() : '<div class="combo">' + art(p) + words(p) + '</div>' + ribbon(p);
+        L.push({ f: pg('front', inner + '<div class="folio">' + (i + 1) + '</div>'), b: pg('back', '') });
+      });
       L.push({ f: pg('front', endRight()), b: backCover });
       return L;
     }
     // leaf k: front = right page of spread k, back = left page of spread k+1
-    L.push({ f: cover(), b: pg('back', sold.length ? art(sold[0]) + '<div class="folio">1</div>' : endLeft()) });
-    sold.forEach(function (p, i) {
-      L.push({ f: pg('front', words(p, i) + ribbon(p) + '<div class="folio">' + (i * 2 + 2) + '</div>'),
-        b: pg('back', i + 1 < sold.length ? art(sold[i + 1]) + '<div class="folio">' + (i * 2 + 3) + '</div>' : endLeft()) });
+    L.push({ f: cover(), b: pg('back', entries.length ? leftOf(entries[0]) + '<div class="folio">1</div>' : endLeft()) });
+    entries.forEach(function (p, i) {
+      L.push({ f: pg('front', rightOf(p) + ribbon(p) + '<div class="folio">' + (i * 2 + 2) + '</div>'),
+        b: pg('back', i + 1 < entries.length ? leftOf(entries[i + 1]) + '<div class="folio">' + (i * 2 + 3) + '</div>' : endLeft()) });
     });
     L.push({ f: pg('front', endRight()), b: backCover });
     return L;
@@ -94,14 +124,14 @@
       var flipped = i < cur, d = flipped ? cur - 1 - i : i - cur;
       if (instant) l.style.transition = 'none';
       l.classList.toggle('flipped', flipped);
-      l.style.transform = 'rotateY(' + (flipped ? -180 : 0) + 'deg) translateZ(' + (flipped ? d * 1.6 : -d * 1.6) + 'px) rotateZ(' + wob(i).toFixed(2) + 'deg)';
+      l.style.transform = 'rotateY(' + (flipped ? -180 : 0) + 'deg) translateZ(' + (flipped ? d * 1.6 - 1 : 1 - d * 1.6) + 'px) rotateZ(' + wob(i).toFixed(2) + 'deg)';
       if (instant) { void l.offsetWidth; l.style.transition = ''; }
       var faces = l.querySelectorAll(':scope > .face');
       faces[0].inert = i !== cur; faces[1].inert = single || i !== cur - 1;   // keyboard only reaches the open pages
     });
     book.classList.toggle('closed', cur === 0);
     prevB.disabled = cur === 0; nextB.disabled = cur >= ls.length - 1;
-    pos.textContent = cur === 0 ? 'Cover' : cur === ls.length - 1 ? 'The next page' : sold[cur - 1].t;
+    pos.textContent = cur === 0 ? 'Cover' : cur === ls.length - 1 ? 'The next page' : entries[cur - 1].t;
   }
 
   function go(to) {
@@ -157,11 +187,15 @@
   }
   function setBox(b, t) { pic.style.left = b.left + 'px'; pic.style.top = b.top + 'px'; pic.style.width = b.width + 'px'; pic.style.height = b.height + 'px'; pic.style.transform = t; }
   function lift(btn) {
-    var p = sold.find(function (x) { return x.slug === btn.dataset.slug; }), r = btn.querySelector('img').getBoundingClientRect();
+    var p = all.find(function (x) { return x.slug === btn.dataset.slug; }), r = btn.querySelector('img').getBoundingClientRect();
     fromBtn = btn;
-    picImg.src = 'img/' + p.slug + '.jpg'; picImg.alt = p.t + ' by Jasper Cottar';
+    picImg.src = p.img + '.jpg'; picImg.alt = p.t + ' by Jasper Cottar';
     alive.querySelector('.alive-info b').textContent = p.t;
-    alive.querySelector('.alive-info a').href = 'art/' + p.slug + '/index.html';
+    alive.querySelector('.alive-info span').innerHTML = p.kind === 'sold' ? '<i class="dot"></i>Sold · in a private collection' : 'Digital · not yet printed';
+    var al = alive.querySelector('.alive-info a');
+    al.hidden = !p.href && p.kind !== 'digital';
+    if (p.href) { al.href = p.href; al.textContent = 'Read its story →'; al.removeAttribute('target'); }
+    else if (p.kind === 'digital') { al.href = WA('Hello Jasper, I saw "' + p.t + '" in your Collection of Works. Could I order a print of it?'); al.textContent = 'Ask about a print →'; al.target = '_blank'; al.rel = 'noopener'; }
     var h = r.width * p.h / p.w;
     from = { left: r.left, top: r.top + (r.height - h) / 2, width: r.width, height: h };
     alive.classList.add('open'); pic.style.transition = 'none'; pic.style.filter = PRINTED;

@@ -281,3 +281,15 @@ footer{padding-bottom:28px}
 .warn{color:var(--red,#b3261e);font-size:14px;margin:0 0 12px}
 @media (max-width:860px){.buy{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calc .two{grid-column:1/-1}}
+/* Collection of Works: digital chapter */
+.list-h{font-family:"Tenor Sans",Optima,sans-serif;font-weight:400;font-size:22px;margin:40px 0 0}
+.js .list-h{display:none}
+.words .st.dig{color:#b9a37e;flex-wrap:wrap;gap:6px 8px}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;color:#1a120c;background:#d4b062;border-radius:999px;padding:2px 9px;line-height:1.5;white-space:nowrap}
+.part{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12%;color:#efe3c8}
+.part .k{font-size:13px;letter-spacing:.3em;color:#b9a37e;margin:0 0 1.2em}
+.part h4{font-family:"Tenor Sans",Optima,sans-serif;font-weight:400;font-size:clamp(26px,3.2vw,42px);line-height:1.1;margin:0;color:#d4b062}
+.part .rule{display:block;width:56px;height:1px;background:#d4b062;opacity:.6;margin:1.3em auto}
+.part p{font-size:clamp(13px,1.2vw,16px);line-height:1.6;margin:0 0 1.4em;max-width:30ch}
+.single .pg .part{height:auto;padding:14% 10% 0}
+.single .pg .part + .part{padding-top:0}
