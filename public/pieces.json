@@ -211,6 +211,26 @@
   "status": "sold"
  },
  {
+  "slug": "fly-free",
+  "t": "Fly Free",
+  "d": "A lilac-breasted roller flies across a dark field of red, teal and green, between the words FLY and FREE in copper outline, with a blue feather fan, a red feather and a border of black stones.",
+  "w": 800,
+  "h": 202,
+  "img": "img/fly-free",
+  "href": "art/fly-free/index.html",
+  "status": "sold"
+ },
+ {
+  "slug": "lie-lack-breasted",
+  "t": "Lie-Lack Breasted",
+  "d": "A long panel in a wooden frame: a zebra-striped panel on the left, a deep blue field opening around a single feather at its centre, and an X-ray crossed by a gold lizard on the right.",
+  "w": 800,
+  "h": 258,
+  "img": "img/lie-lack-breasted",
+  "href": "art/lie-lack-breasted/index.html",
+  "status": "sold"
+ },
+ {
   "slug": "2leo1tauro",
   "t": "2Leo1Tauro",
   "d": "Three framed panels in cold blue: two lions on either side of a buffalo, with a bird perched above.",

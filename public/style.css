@@ -102,6 +102,8 @@ footer{padding-bottom:28px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center;font-size:15px;color:var(--mute);padding-top:12px}
 .foot a{color:var(--mute)}
 
+/* very wide works (3:1 or wider): the artwork spans the page, details sit below */
+.piece.wide{grid-template-columns:minmax(0,1fr)}.piece.wide .info{position:static;max-width:760px}
 @media (max-width:860px){.piece,.cta,.page{grid-template-columns:minmax(0,1fr)}.info{position:static}.piece .art img{max-height:70vh}}
 @media (max-width:600px){.hero h1{font-size:clamp(26px,8.6vw,40px);letter-spacing:.14em;padding-left:.14em}.nav ul{gap:2px 16px;font-size:14px}.roles{justify-content:center;gap:4px 18px}.nav{justify-content:center}.nav ul{justify-content:center}.work .t{font-size:18px}.work .cap{flex-wrap:wrap;gap:2px 12px}.work .m{white-space:normal;text-align:left}}
 /* High-definition view */
