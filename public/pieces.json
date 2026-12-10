@@ -112,11 +112,11 @@
  {
   "slug": "1-ton",
   "t": "1 Ton",
-  "d": "A great tusker walks straight towards you, an old photograph washed in deep electric blue. This is an earlier version of a commission; the finished piece is with its owner.",
-  "w": 571,
+  "d": "A great tusker walks straight towards you out of an old black-and-white photograph, cradled in an oval of electric blue, inside a border of small archive photographs.",
+  "w": 592,
   "h": 800,
-  "img": "img/book/1-ton",
-  "href": "",
+  "img": "img/1-ton",
+  "href": "art/1-ton/index.html",
   "status": "sold",
   "commission": true
  },
@@ -198,6 +198,16 @@
   "h": 800,
   "img": "img/leopard-projections",
   "href": "art/leopard-projections/index.html",
+  "status": "sold"
+ },
+ {
+  "slug": "freedom",
+  "t": "Freedom",
+  "d": "A lone elephant crosses a waterhole under a wide, hazy sky, with FREEDOM lettered in gold above it and a dark painted border of white swirls and ferns.",
+  "w": 548,
+  "h": 800,
+  "img": "img/freedom",
+  "href": "art/freedom/index.html",
   "status": "sold"
  },
  {
