@@ -75,3 +75,6 @@ body.emb .facts::after{bottom:0}
   .emb-aura .m-breathe,.emb-aura .m-spin{max-width:105%!important;opacity:.35!important}
   .emb-crown{margin-bottom:calc(var(--cm,40px)*.7)}
 }
+
+/* centred aura pieces (newer pages) */
+.emb-aura > .ctr{position:absolute;left:50%;top:50%;translate:-50% -50%}
