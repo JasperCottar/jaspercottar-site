@@ -1,11 +1,21 @@
 {
-  // Cloudflare Workers static site for jaspercottar.com
+  // Cloudflare Worker for jaspercottar.com: the static site in public/ plus a
+  // small API (worker/index.js) for piece statuses and the admin console.
   "name": "jaspercottar-site",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   // lets Cloudflare build preview links for branches other than main
   "previews": {},
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // only /api/ requests run the Worker; every other file is served directly
+    "run_worker_first": ["/api/*"]
+  },
+  // statuses and admin sessions live in one SQLite-backed Durable Object
+  "durable_objects": {
+    "bindings": [{ "name": "STORE", "class_name": "Store" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }]
 }

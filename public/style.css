@@ -285,6 +285,7 @@ footer{padding-bottom:28px}
 .list-h{font-family:"Tenor Sans",Optima,sans-serif;font-weight:400;font-size:22px;margin:40px 0 0}
 .js .list-h{display:none}
 .words .st.dig{color:#b9a37e;flex-wrap:wrap;gap:6px 8px}
+.words .st.av{color:#d4b062}
 .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;color:#1a120c;background:#d4b062;border-radius:999px;padding:2px 9px;line-height:1.5;white-space:nowrap}
 .part{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12%;color:#efe3c8}
 .part .k{font-size:13px;letter-spacing:.3em;color:#b9a37e;margin:0 0 1.2em}

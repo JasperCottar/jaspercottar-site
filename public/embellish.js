@@ -79,3 +79,36 @@
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
 })();
+
+// Live status: the admin console (/admin/) can mark a piece available, sold or
+// digital. The page's own markup is the default; this brings it up to date.
+(function () {
+  var m = /(?:^|\s)emb-([a-z0-9-]+)/.exec(document.body.className), info = document.querySelector('.piece .info');
+  if (!m || !info || !window.fetch) return;
+  var slug = m[1], facts = info.querySelector('.facts'), wa = info.querySelector('a.wa');
+  if (!facts || !wa) return;
+  var shown = facts.querySelector('.price.sold') ? 'sold' : 'available';
+  fetch('/api/pieces', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (list) {
+    var p = list && list.find(function (x) { return x.slug === slug; });
+    if (!p || p.status === shown) return;
+    var title = info.querySelector('h1').firstChild.textContent.trim(), url = location.origin + '/art/' + slug;
+    var ed = facts.querySelectorAll('dd')[1], edition = ed ? ed.innerHTML : 'Original, one of one';
+    var icon = wa.querySelector('svg').outerHTML, note = info.querySelector('.sold-note'), small = info.querySelector('p.note');
+    var msg, label, dt, dd;
+    if (p.status === 'sold') {
+      dt = 'Status'; dd = '<dd class="price sold"><i class="dot" aria-hidden="true"></i>Sold</dd>';
+      label = 'Commission something similar';
+      msg = 'Hello Jasper, I saw "' + title + '" (' + url + ') on your website. I know it has sold, and I would like to talk about a similar piece or a commission.';
+      if (!note) { note = document.createElement('p'); note.className = 'sold-note'; facts.after(note); }
+      note.textContent = 'This original is now in a private collection.';
+    } else {
+      if (note) note.remove();
+      if (p.status === 'available') { dt = 'Price'; dd = '<dd class="price">Price on request</dd>'; label = 'Ask about this piece'; msg = 'Hello Jasper, I\'m interested in "' + title + '" (' + url + '). Is it available?'; }
+      else { dt = 'Status'; dd = '<dd class="price">Digital · not yet printed</dd>'; label = 'Ask about a print'; msg = 'Hello Jasper, I saw "' + title + '" (' + url + '). Could I order a print of it?'; }
+    }
+    facts.innerHTML = '<dt>' + dt + '</dt>' + dd + '<dt>Edition</dt><dd>' + edition + '</dd>';
+    wa.href = 'https://wa.me/254748177417?text=' + encodeURIComponent(msg);
+    wa.innerHTML = icon + label;
+    if (small) small.innerHTML = 'Opens WhatsApp with a message to Jasper, +254 748 177 417.' + (p.status === 'sold' ? ' <a href="../../commissions/index.html">How commissions work</a>' : '');
+  }).catch(function () {});
+})();

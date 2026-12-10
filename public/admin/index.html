@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Jasper Cottar</title>
+<link rel="icon" href="../img/favicon.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Hanken+Grotesk:wght@400;500;600&display=swap');
+:root{--bg:#0e0c0a;--card:#17130f;--line:#2c2620;--ink:#efe7d8;--mute:#a99f8e;--gold:#d4b062;--red:#e5594d;--green:#7fb685;--blue:#8fb7d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2{font-family:"Tenor Sans",Optima,sans-serif;font-weight:400;letter-spacing:.04em;margin:0}
+a{color:var(--gold)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 80px}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login form{width:min(380px,100%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px}
+.login h1{font-size:28px;margin-bottom:4px}.login p{color:var(--mute);margin:0 0 24px;font-size:14px}
+.login label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.login input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0b0908;color:var(--ink);font:inherit;font-size:17px}
+.login input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--gold);color:#140f08;font-weight:600}
+.login .btn{width:100%;margin-top:16px}
+.err{color:var(--red);font-size:14px;min-height:21px;margin:10px 0 0}
+/* console */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+header.top h1{font-size:30px}
+header.top .who{color:var(--mute);font-size:14px;display:flex;gap:14px;align-items:center}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px}
+.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.intro{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:7px 14px;font-size:14px}
+.tabs button[aria-pressed=true]{border-color:var(--gold);color:var(--ink);background:#221b13}
+.bar input{flex:1;min-width:180px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#0b0908;color:var(--ink);font:inherit;font-size:15px}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:88px 1fr auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 10px}
+.row img{width:88px;height:64px;object-fit:cover;border-radius:6px;background:#0b0908}
+.row h2{font-size:18px;line-height:1.25}
+.row .meta{font-size:13px;color:var(--mute);margin-top:2px}
+.row .meta .chg{color:var(--gold)}
+.row .meta button{background:none;border:0;color:var(--gold);text-decoration:underline;padding:0;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--mute);padding:9px 14px;font-size:14px;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true][data-s=available]{background:#1d2a1f;color:var(--green)}
+.seg button[aria-pressed=true][data-s=digital]{background:#1a2430;color:var(--blue)}
+.seg button[aria-pressed=true][data-s=sold]{background:#2e1a18;color:var(--red)}
+.seg button:disabled{opacity:.5;cursor:wait}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:#221b13;border:1px solid var(--gold);color:var(--ink);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}.toast.bad{border-color:var(--red)}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+@media (max-width:640px){.row{grid-template-columns:64px 1fr}.row img{width:64px;height:52px}.seg{grid-column:1/-1;justify-self:start}.seg button{padding:9px 12px}}
+</style>
+</head>
+<body>
+<main class="login" id="login" hidden>
+<form id="lf">
+<h1>Jasper Cottar</h1>
+<p>Admin console. Log in to change what is for sale.</p>
+<label for="pw">Password</label>
+<input id="pw" type="password" autocomplete="current-password" required autofocus>
+<button class="btn" type="submit">Log in</button>
+<p class="err" id="lerr" role="alert"></p>
+</form>
+</main>
+
+<div class="wrap" id="console" hidden>
+<header class="top"><h1>Pieces</h1><div class="who"><a href="../index.html#collection" target="_blank" rel="noopener">View the site ↗</a><button class="ghost" id="out" type="button">Log out</button></div></header>
+<p class="intro">Choose where each piece belongs. Changes are live on the website straight away: <b>Ready to Collect</b> puts it in Available now and the first part of the book, <b>Prints in Waiting</b> is the digital section, and <b>Sold</b> moves it to Private Collections and marks its page sold.</p>
+<div class="bar">
+<div class="tabs" id="tabs"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="available" aria-pressed="false">Ready to Collect</button><button type="button" data-f="digital" aria-pressed="false">Prints in Waiting</button><button type="button" data-f="sold" aria-pressed="false">Sold</button></div>
+<input id="q" type="search" placeholder="Search by title" aria-label="Search by title">
+</div>
+<div class="list" id="list"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var LABEL = { available: 'Ready to Collect', digital: 'Prints in Waiting', sold: 'Sold' };
+  var pieces = [], filter = 'all', tt;
+  function toast(msg, bad) { var t = $('toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('on'); }, 2600); }
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = { 'content-type': 'application/json' };
+    opts.credentials = 'same-origin';
+    return fetch('/api/' + path, opts).then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { b._status = r.status; return b; }); });
+  }
+  function show(which) { $('login').hidden = which !== 'login'; $('console').hidden = which !== 'console'; if (which === 'login') $('pw').focus(); }
+
+  function render() {
+    var q = $('q').value.trim().toLowerCase();
+    var rows = pieces.filter(function (p) { return (filter === 'all' || p.status === filter) && (!q || p.t.toLowerCase().indexOf(q) >= 0); });
+    $('list').innerHTML = rows.length ? rows.map(function (p) {
+      var changed = p.default && p.default !== p.status;
+      return '<div class="row" data-slug="' + esc(p.slug) + '"><img src="../' + esc(p.img) + '-sm.jpg" alt="" loading="lazy"><div><h2>' + esc(p.t) + '</h2><div class="meta">' +
+        (p.href ? '<a href="../' + esc(p.href) + '" target="_blank" rel="noopener">Page ↗</a> · ' : '') +
+        (changed ? '<span class="chg">Changed here (was ' + LABEL[p.default] + ')</span> · <button type="button" data-reset="' + esc(p.default) + '">Undo</button>' : 'As on the website') +
+        '</div></div><div class="seg" role="group" aria-label="Status of ' + esc(p.t) + '">' +
+        ['available', 'digital', 'sold'].map(function (s) { return '<button type="button" data-s="' + s + '" aria-pressed="' + (p.status === s) + '">' + LABEL[s] + '</button>'; }).join('') +
+        '</div></div>';
+    }).join('') : '<p class="empty">No pieces here.</p>';
+  }
+
+  function load() {
+    return fetch('/api/pieces', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (list) {
+      pieces = list.map(function (p) { if (!p.default) p.default = p.status; return p; });
+      render();
+    });
+  }
+
+  function setStatus(slug, status, row) {
+    var p = pieces.find(function (x) { return x.slug === slug; });
+    if (!p || p.status === status) return;
+    row.querySelectorAll('.seg button').forEach(function (b) { b.disabled = true; });
+    api('status', { method: 'PUT', body: JSON.stringify({ slug: slug, status: status }) }).then(function (r) {
+      if (r._status === 401) { toast('Please log in again.', true); show('login'); return; }
+      if (!r.ok) { toast(r.error || 'Could not save. Try again.', true); render(); return; }
+      p.status = status; render();
+      toast(p.t + ' → ' + LABEL[status]);
+    }).catch(function () { toast('No connection. Nothing was changed.', true); render(); });
+  }
+
+  $('list').addEventListener('click', function (e) {
+    var row = e.target.closest('.row'); if (!row) return;
+    var b = e.target.closest('.seg button');
+    if (b) return setStatus(row.dataset.slug, b.dataset.s, row);
+    var u = e.target.closest('[data-reset]');
+    if (u) setStatus(row.dataset.slug, u.dataset.reset, row);
+  });
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    filter = b.dataset.f;
+    $('tabs').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    render();
+  });
+  $('q').addEventListener('input', render);
+
+  $('lf').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = $('lf').querySelector('.btn'); btn.disabled = true; $('lerr').textContent = '';
+    api('login', { method: 'POST', body: JSON.stringify({ password: $('pw').value }) }).then(function (r) {
+      btn.disabled = false;
+      if (!r.ok) { $('lerr').textContent = r.error || 'Could not log in.'; $('pw').select(); return; }
+      $('pw').value = ''; show('console'); load();
+    }).catch(function () { btn.disabled = false; $('lerr').textContent = 'No connection. Try again.'; });
+  });
+  $('out').addEventListener('click', function () { api('logout', { method: 'POST' }).then(function () { pieces = []; show('login'); }); });
+
+  api('me').then(function (r) { if (r.admin) { show('console'); load(); } else show('login'); }).catch(function () { show('login'); });
+})();
+</script>
+</body>
+</html>
